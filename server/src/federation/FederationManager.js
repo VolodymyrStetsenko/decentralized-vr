@@ -10,7 +10,6 @@ import { tcp } from '@libp2p/tcp';
 import { noise } from '@libp2p/noise';
 import { mplex } from '@libp2p/mplex';
 import { kadDHT } from '@libp2p/kad-dht';
-import { bootstrap } from '@libp2p/bootstrap';
 
 export class FederationManager {
     constructor() {
@@ -26,21 +25,9 @@ export class FederationManager {
         try {
             // Create libp2p node for server-to-server communication
             this.node = await createLibp2p({
-                addresses: {
-                    listen: ['/ip4/0.0.0.0/tcp/0']
-                },
                 transports: [tcp()],
                 connectionEncryption: [noise()],
-                streamMuxers: [mplex()],
-                services: {
-                    dht: kadDHT(),
-                    bootstrap: bootstrap({
-                        list: [
-                            // Add bootstrap nodes here if available
-                            // '/ip4/104.131.131.82/tcp/4001/p2p/QmaCpDMGvV2BGHeYERUEnRQAwe3N8SzbUtfsmvsqQLuvuJ'
-                        ]
-                    })
-                }
+                streamMuxers: [mplex()]
             });
 
             // Setup event listeners

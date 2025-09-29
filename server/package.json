@@ -21,7 +21,7 @@
     "libp2p": "^0.46.21",
     "@libp2p/tcp": "^9.0.13",
     "@libp2p/websockets": "^8.0.12",
-    "@libp2p/noise": "^13.0.1",
+    "@libp2p/noise": "^12.0.1",
     "@libp2p/mplex": "^10.0.12",
     "@libp2p/kad-dht": "^12.0.2",
     "@libp2p/bootstrap": "^10.0.12",
